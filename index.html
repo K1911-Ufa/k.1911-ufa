@@ -1,4 +1,4 @@
-l>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -54,64 +54,12 @@ l>
         nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); box-shadow: 0 0 10px rgba(255, 255, 255, 0.1); }
 
         /* Главный экран */
- { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 8rem 2rem 2rem 2rem; position: relative; }
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 8rem 2rem 2rem 2rem; position: relative; }
         .hero-content { max-width: 800px; width: 100%; z-index: 1; display: flex; flex-direction: column; align-items: center; }
         
         .main-logo { width: 100%; max-width: 300px; height: 300px; object-fit: cover; margin: 0 auto 1.5rem auto; display: block; border-radius: 50%; box-shadow: 0 0 50px rgba(255, 100, 0, 0.4); transition: transform 0.5s; }
         .main-logo:hover { transform: scale(1.02); }
-
-        /* --- БЕГУЩАЯ СТРОКА (БРЕНДЫ) --- */
-        .brands-ticker {
-            width: 100%;
-            overflow: hidden;
-            white-space: nowrap;
-            margin-bottom: 2rem;
-            position: relative;
-            /* Плавное исчезновение по краям */
-            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-            border-top: 1px solid rgba(255,255,255,0.05);
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            padding: 1rem 0;
-            background: rgba(0,0,0,0.2);
-        }
-
-        .brands-track {
-            display: inline-block;
-            animation: scroll 25s linear infinite;
-        }
-
-        /* Сами бренды */
-        .brands-track span {
-            display: inline-block;
-            color: #888; /* Приглушенный серый, чтобы не отвлекать от видео */
-            font-size: 1rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            padding: 0 1.5rem;
-            transition: color 0.3s;
-        }
         
-        /* Разделитель между брендами */
-        .brands-track span::after {
-            content: "///";
-            color: rgba(255,106,0, 0.3);
-            margin-left: 1.5rem;
-            font-size: 0.8rem;
-        }
-
-        /* При наведении подсвечиваем оранжевым */
-        .brands-track:hover span {
-            color: #ff8c00;
-            text-shadow: 0 0 10px rgba(255,106,0,0.5);
-        }
-
-        @keyframes scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); } /* Сдвиг ровно на половину */
-        }
-
         .hero p { font-size: 1.2rem; color: #ccc; margin-bottom: 2rem; letter-spacing: 0.05em; font-weight: 500;}
 
         .video-container { width: 100%; max-width: 700px; margin: 0 auto 2rem auto; border-radius: 15px; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.8), 0 0 20px rgba(255, 100, 0, 0.2); border: 1px solid rgba(255,255,255,0.1); background: #000; position: relative; aspect-ratio: 16 / 9; }
@@ -129,11 +77,46 @@ l>
         .section-title-wrapper::after { background: linear-gradient(270deg, transparent, #ff6a00); }
 
         .section-title { font-size: 2.5rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; text-align: center; background: linear-gradient(to bottom, #ffffff 0%, #b3b3b3 50%, #666666 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 10px rgba(255, 106, 0, 0.3)); }
-t-content { max-width: 800px; margin: 0 auto; text-align: center; font-size: 1.15rem; color: #ccc; background: rgba(30, 30, 30, 0.6); padding: 2.5rem; border-radius: 15px; border: 1px solid rgba(255,255,255,0.05); backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
 
+        .about-content { max-width: 800px; margin: 0 auto; text-align: center; font-size: 1.15rem; color: #ccc; background: rgba(30, 30, 30, 0.6); padding: 2.5rem; border-radius: 15px; border: 1px solid rgba(255,255,255,0.05); backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+        /* --- СЕТКА БРЕНДОВ --- */
+        .brands-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .brand-tag {
+            background: rgba(40, 40, 40, 0.6);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: #aaa;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            cursor: default;
+        }
+
+        .brand-tag:hover {
+            background: rgba(255, 106, 0, 0.1);
+            border-color: #ff6a00;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(255, 106, 0, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* Блоки Почему мы */
         .features-container { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 2.5rem; }
         .feature-block { display: flex; align-items: center; gap: 3rem; background: linear-gradient(135deg, rgba(50,50,50,0.6) 0%, rgba(30,30,30,0.8) 100%); padding: 3rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); backdrop-filter: blur(10px); transition: all 0.3s; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
-        .feature-block:hover { border-color: rgba(255, 100, 0, 0.3); box-shadow: 0 15px 40px rgba(0,0,0,0.5), 0 0 20px rgba(255, 100, 0, 0.1); transform: translateY(-5px); }
+.feature-block:hover { border-color: rgba(255, 100, 0, 0.3); box-shadow: 0 15px 40px rgba(0,0,0,0.5), 0 0 20px rgba(255, 100, 0, 0.1); transform: translateY(-5px); }
         .feature-block:nth-child(even) { flex-direction: row-reverse; }
         .feature-text { flex: 1; }
         .feature-text h3 { color: #fff; font-size: 1.8rem; margin-bottom: 1rem; }
@@ -167,16 +150,16 @@ t-content { max-width: 800px; margin: 0 auto; text-align: center; font-size: 1.1
             
             .section-title { font-size: 1.8rem; }
             .section-title-wrapper::before, .section-title-wrapper::after { width: 30px; }
-ure-block, .feature-block:nth-child(even) { flex-direction: column; text-align: center; padding: 2rem; gap: 1.5rem; }
+            
+            .brand-tag { padding: 0.6rem 1rem; font-size: 0.85rem; }
+            
+            .feature-block, .feature-block:nth-child(even) { flex-direction: column; text-align: center; padding: 2rem; gap: 1.5rem; }
             .feature-icon { width: 80px; height: 80px; }
             .feature-icon svg { width: 35px; height: 35px; }
             footer .footer-buttons { flex-direction: column; }
             .btn { width: 100%; }
             .age-box { padding: 2rem 1rem; }
             .video-container { aspect-ratio: 9 / 16; max-width: 350px; }
-            
-            .brands-track span { font-size: 0.85rem; padding: 0 1rem; }
-            .brands-track span::after { margin-left: 1rem; }
         }
     </style>
 </head>
@@ -186,7 +169,7 @@ ure-block, .feature-block:nth-child(even) { flex-direction: column; text-align: 
         <div class="age-box">
             <h2>Вам есть 18 лет?</h2>
             <p>На сайте представлена информация о товарах, предназначенных для лиц старше 18 лет.</p>
-            <div class="age-buttons">
+<div class="age-buttons">
                 <button class="age-btn yes" onclick="checkAge(true)">Да, мне есть 18</button>
                 <button class="age-btn no" onclick="checkAge(false)">Нет</button>
             </div>
@@ -200,6 +183,7 @@ ure-block, .feature-block:nth-child(even) { flex-direction: column; text-align: 
         <nav>
             <ul>
                 <li><a href="#about">О нас</a></li>
+                <li><a href="#brands">Бренды</a></li> <!-- Добавили ссылку в меню -->
                 <li><a href="#why">Почему мы</a></li>
                 <li><a href="#shops">Магазины</a></li>
             </ul>
@@ -209,61 +193,12 @@ ure-block, .feature-block:nth-child(even) { flex-direction: column; text-align: 
     <section class="hero">
         <div class="hero-content">
             <img src="logo.png" alt="К.1911" class="main-logo" onerror="this.style.display='none'">
-            
-            <!-- БЕГУЩАЯ СТРОКА БРЕНДОВ -->
-            <div class="brands-ticker">
-                <div class="brands-track">
-                    <!-- Первый набор брендов -->
-                    <span>Remington</span>
-                    <span>H.U.T.</span>
-                    <span>KURS</span>
-                    <span>Hatsan</span>
-                    <span>Borner</span>
-                    <span>CYMA</span>
-                    <span>Veber</span>
-                    <span>GAUT</span>
-                    <span>CenterShot</span>
-                    <span>Stinger</span>
-                    <span>Stalker</span>
-                    <span>EKOl</span>
-                    <span>Кизляр</span>
-                    <span>Ножемир</span>
-                    <span>АиР (Златоуст)</span>
-                    <span>Арктика</span>
-                    <span>Victorinox</span>
-                    <span>Opinel</span>
-                    <span>Ganzo</span>
-                    <span>MoraKniv</span>
-                    
-                    <!-- Дублируем набор для бесконечной прокрутки -->
-                    <span>Remington</span>
-                    <span>H.U.T.</span>
-                    <span>KURS</span>
-                    <span>Hatsan</span>
-                    <span>Borner</span>
-                    <span>CYMA</span>
-                    <span>Veber</span>
-                    <span>GAUT</span>
-                    <span>CenterShot</span>
-                    <span>Stinger</span>
-                    <span>Stalker</span>
-                    <span>EKOl</span>
-                    <span>Кизляр</span>
-                    <span>Ножемир</span>
-                    <span>АиР (Златоуст)</span>
-                    <span>Арктика</span>
-                    <span>Victorinox</span>
-                    <span>Opinel</span>
-                    <span>Ganzo</span>
-                    <span>MoraKniv</span>
-                </div>
-            </div>
-
             <p>Магазин снаряжения и товаров для активного отдыха в Уфе.</p>
             <div class="video-container">
                 <iframe src="https://vk.com/video_ext.php?oid=-226396408&id=456239274&hd=2&autoplay=0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture;" frameborder="0" allowfullscreen></iframe>
             </div>
-/div>
+            <a href="#about" class="btn">Узнать больше</a>
+        </div>
     </section>
 
     <section id="about">
@@ -274,6 +209,35 @@ ure-block, .feature-block:nth-child(even) { flex-direction: column; text-align: 
             <p>Друзья, с нами уже давно многие знакомы, но за последнее время к нам присоединилось немало новых подписчиков. Наша задача – помочь вам подобрать всё необходимое для любимого хобби, отдыха на природе или интересного подарка.</p>
             <br>
             <p>В нашем ассортименте вы найдете пневматические пистолеты и винтовки, луки и арбалеты, ножи и аксессуары, оптику и экипировку, одежду для охоты и туризма, а также товары для спорта и детских развлечений.</p>
+        </div>
+    </section>
+
+    <!-- НОВЫЙ РАЗДЕЛ: НАШИ БРЕНДЫ -->
+    <section id="brands">
+        <div class="section-title-wrapper reveal">
+            <h2 class="section-title">Наши бренды</h2>
+        </div>
+        <div class="brands-grid reveal">
+            <div class="brand-tag">Remington</div>
+            <div class="brand-tag">H.U.T.</div>
+            <div class="brand-tag">KURS</div>
+            <div class="brand-tag">Hatsan</div>
+            <div class="brand-tag">Borner</div>
+            <div class="brand-tag">CYMA</div>
+            <div class="brand-tag">Veber</div>
+            <div class="brand-tag">GAUT</div>
+            <div class="brand-tag">CenterShot</div>
+            <div class="brand-tag">Stinger</div>
+            <div class="brand-tag">Stalker</div>
+            <div class="brand-tag">EKOl</div>
+            <div class="brand-tag">Кизляр</div>
+            <div class="brand-tag">Ножемир</div>
+            <div class="brand-tag">АиР (Златоуст)</div>
+            <div class="brand-tag">Арктика</div>
+            <div class="brand-tag">Victorinox</div>
+            <div class="brand-tag">Opinel</div>
+            <div class="brand-tag">Ganzo</div>
+            <div class="brand-tag">MoraKniv</div>
         </div>
     </section>
 
@@ -289,7 +253,7 @@ ure-block, .feature-block:nth-child(even) { flex-direction: column; text-align: 
                 </div>
                 <div class="feature-text">
                     <h3>Более 10 лет на рынке</h3>
-                    <p>Мы работаем в оружейной тематике и сфере активного отдыха уже больше десяти лет. За это время мы заслужили доверие тысяч клиентов, которые возвращаются к нам снова и снова.</p>
+<p>Мы работаем в оружейной тематике и сфере активного отдыха уже больше десяти лет. За это время мы заслужили доверие тысяч клиентов, которые возвращаются к нам снова и снова.</p>
                 </div>
             </div>
 
@@ -334,7 +298,7 @@ ure-block, .feature-block:nth-child(even) { flex-direction: column; text-align: 
             <div class="shop-card">
                 <h3>ТРЦ «Планета»</h3>
                 <p><span class="label">Адрес:</span> ул. Энтузиастов, 20 (минус 1 уровень)</p>
-<span class="label">Режим:</span> ежедневно 10:00 – 22:00</p>
+                <p><span class="label">Режим:</span> ежедневно 10:00 – 22:00</p>
                 <p><span class="label">Телефон:</span> +7 (999) 622-71-71</p>
                 <br>
                 <a href="tel:+79996227171" class="btn" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">📞 Позвонить</a>
@@ -364,7 +328,7 @@ ure-block, .feature-block:nth-child(even) { flex-direction: column; text-align: 
             if (isAdult) {
                 gate.style.display = 'none';
             } else {
-                gate.innerHTML = '<div class="age-box"><h2>Доступ запрещен</h2><p>К сожалению, мы не можем показать вам сайт.</p></div>';
+gate.innerHTML = '<div class="age-box"><h2>Доступ запрещен</h2><p>К сожалению, мы не можем показать вам сайт.</p></div>';
             }
         }
 
