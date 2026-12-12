@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>К.1911 — Товары для активного отдыха в Уфе</title>
+    <style>
+        /* Базовые настройки */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #1a1a1a;
+            /* Фон: сетка */
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(255,255,255,0.04) 49px, rgba(255,255,255,0.04) 50px),
+                repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(255,255,255,0.04) 49px, rgba(255,255,255,0.04) 50px),
+                radial-gradient(circle at 20% 30%, #2a2a2a 0%, #111111 90%);
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            color: #d6d2cc;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Фоновая цифра 9 с красной точкой в центре */
+        body::after {
+            content: "9";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 12rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.03);
+            pointer-events: none;
+            z-index: 0;
+            line-height: 1;
+            font-family: 'Arial Black', sans-serif;
+            animation: pulse 4s infinite alternate;
+            /* Красная точка привязана прямо к букве 9 */
+            text-shadow: 
+                0 0 0 transparent, 
+                0 0 0 transparent, 
+                0 0 20px rgba(0,0,0,0), 
+                0 0 0 transparent;
+        }
+        
+        /* Точка ровно в центре цифры 9 */
+        .dot-9 {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background-color: #ff3333;
+            border-radius: 50%;
+            z-index: 0;
+            box-shadow: 0 0 10px rgba(255, 51, 51, 0.8);
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.03; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0.06; transform: translate(-50%, -50%) scale(1.05); }
+        }
+
+        /* Стеклянная карточка */
+        .card {
+            background: rgba(40, 40, 40, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            max-width: 640px;
+            width: 100%;
+            padding: 3rem 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Декоративные уголки */
+        .card::before, .card::after {
+            content: "";
+            position: absolute;
+            width: 30px; height: 30px;
+            border-color: #888;
+            border-style: solid;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        .card::before { top: 15px; left: 15px; border-width: 2px 0 0 2px; border-radius: 8px 0 0 0; }
+        .card::after { bottom: 15px; right: 15px; border-width: 0 2px 2px 0; border-radius: 0 0 8px 0; }
+        
+        .card:hover::before { border-color: #aaa; top: 10px; left: 10px; }
+.card:hover::after { border-color: #aaa; bottom: 10px; right: 10px; }
+
+        /* Заголовок с прицельной сеткой (как ты любишь) */
+        h1 {
+            font-size: 2.8rem; font-weight: 800;
+            letter-spacing: 0.15em; color: #fff;
+            text-transform: uppercase; margin-bottom: 0.5rem;
+            text-shadow: 0 0 20px rgba(255,255,255,0.2);
+            position: relative;
+            display: inline-block;
+            padding: 30px 50px;
+        }
+
+        /* Толстый внешний круг */
+        h1::before {
+            content: "";
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 160px; 
+            height: 160px; 
+            border: 3px solid rgba(255,255,255,0.4);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Тонкое перекрестие */
+        h1::after {
+            content: "";
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px; 
+            height: 200px;
+            background:
+                linear-gradient(to right, transparent 48%, rgba(255,255,255,0.15) 48%, rgba(255,255,255,0.15) 52%, transparent 52%),
+                linear-gradient(to bottom, transparent 48%, rgba(255,255,255,0.15) 48%, rgba(255,255,255,0.15) 52%, transparent 52%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .subtitle {
+            font-size: 1.05rem; color: #aaa;
+            margin-bottom: 2.5rem; letter-spacing: 0.1em;
+            text-transform: uppercase; font-weight: 300;
+        }
+
+        /* Блок с адресами */
+        .info-block {
+            background: rgba(20,20,20,0.5);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .shop {
+            position: relative;
+            padding-left: 15px;
+            transition: transform 0.2s ease;
+        }
+        .shop:hover { transform: translateX(5px); }
+
+        .shop::before {
+            content: "";
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 3px;
+            background: #666;
+            border-radius: 3px;
+        }
+
+        .shop + .shop {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .shop h3 {
+            font-size: 1.1rem; color: #fff;
+            margin-bottom: 0.8rem; font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        /* Строка с адресом и временем */
+        .shop .address-time {
+            font-size: 0.95rem;
+            color: #bbb;
+            margin-bottom: 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .shop .address-time span { display: inline-block; }
+
+        .shop .phone {
+            font-size: 0.95rem;
+            color: #bbb;
+            margin-bottom: 0.3rem;
+        }
+
+        .shop .products {
+            font-size: 0.9rem;
+            color: #888;
+            font-style: italic;
+        }
+
+        .shop .label {
+            color: #777;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-right: 5px;
+        }
+
+        /* Кнопки */
+        .buttons { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+
+        .btn {
+            display: inline-block;
+            background: rgba(255,255,255,0.05);
+            color: #ddd; text-decoration: none;
+            padding: 1rem 1.8rem; border-radius: 8px;
+            font-size: 1rem; font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer;
+letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        
+        .btn:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Кнопка ВК */
+        .btn.vk {
+            background: linear-gradient(135deg, #0077FF, #0055cc);
+            border: 1px solid #3388FF;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(0, 119, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn.vk::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        .btn.vk:hover {
+            background: linear-gradient(135deg, #0088FF, #0066EE);
+            box-shadow: 0 0 25px rgba(0, 119, 255, 0.8), 0 10px 20px rgba(0,0,0,0.4);
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        .footer-note { margin-top: 2rem; font-size: 0.8rem; color: #555; letter-spacing: 0.05em; }
+
+        @media (max-width: 480px) {
+            .card { padding: 2rem 1.5rem; }
+            h1 { font-size: 2rem; padding: 20px 30px; }
+            h1::before { width: 130px; height: 130px; }
+            h1::after { width: 160px; height: 160px; }
+            .btn { padding: 0.8rem 1.2rem; font-size: 0.9rem; width: 100%; }
+            .buttons { flex-direction: column; }
+            .dot-9 { width: 8px; height: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Точка ровно в центре экрана (там, где цифра 9) -->
+    <div class="dot-9"></div>
+
+    <div class="card">
+        <h1>К.1911</h1>
+        <p class="subtitle">Товары для активного отдыха · Уфа</p>
+
+        <div class="info-block">
+            <div class="shop">
+                <h3>ТРЦ «Планета»</h3>
+                <div class="address-time">
+                    <span><span class="label">Адрес:</span> ул. Энтузиастов, 20 (минус 1 уровень)</span>
+                    <span>·</span>
+                    <span><span class="label">Режим:</span> 10:00 – 22:00</span>
+                </div>
+                <div class="phone"><span class="label">Телефон:</span> +7 (999) 622-71-71</div>
+            </div>
+
+            <div class="shop">
+                <h3>ТК «Центральный»</h3>
+                <div class="address-time">
+                    <span><span class="label">Адрес:</span> ул. Цюрупы, 97 (1 этаж)</span>
+                    <span>·</span>
+                    <span><span class="label">Режим:</span> 10:00 – 22:00</span>
+                </div>
+                <div class="phone"><span class="label">Телефон:</span> +7 (996) 100-32-66</div>
+                <div class="products"><span class="label">Товары:</span> пневматика, ножи, арбалеты, туризм</div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <a href="https://vk.ru/koltufa" target="_blank" class="btn vk">Перейти в группу ВК</a>
+            <a href="tel:+79996227171" class="btn">📞 Позвонить</a>
+            <a href="https://yandex.ru/maps/?text=Уфа%20Энтузиастов%2020" target="_blank" class="btn outline">🗺️ Маршрут</a>
+        </div>
+
+        <p class="footer-note">Информация актуальна на декабрь 2026</p>
+    </div>
+</body>
+</html>
